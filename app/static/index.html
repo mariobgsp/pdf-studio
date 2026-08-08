@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pdf-studio — PDF tools, locally</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">📄 pdf-studio</a>
+    <span class="tagline">All tools run on your machine</span>
+  </header>
+  <main>
+    <h1 class="hero-title">The best PDF tools you already own</h1>
+    <p class="hero-sub">Every tool keeps your files on your computer. Nothing is uploaded.</p>
+    <div id="tool-grid" class="tool-grid"></div>
+  </main>
+  <footer class="footer">
+    <p>Local PDF tools — merge, split, compress, rotate, unlock, convert.</p>
+  </footer>
+  <script src="/js/tool-config.js"></script>
+  <script>
+    const grid = document.getElementById("tool-grid");
+    for (const t of TOOLS) {
+      const card = document.createElement("a");
+      card.className = "tool-card";
+      card.href = "/tool.html?tool=" + t.id;
+      card.innerHTML =
+        '<div class="tool-icon">' + t.icon + "</div>" +
+        '<h3 class="tool-title">' + t.title + "</h3>" +
+        '<p class="tool-desc">' + t.desc + "</p>";
+      grid.appendChild(card);
+    }
+  </script>
+</body>
+</html>
