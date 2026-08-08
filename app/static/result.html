@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pdf-studio — done</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">📄 pdf-studio</a>
+    <a class="back-link" href="/">← All tools</a>
+  </header>
+  <main class="result-main">
+    <div class="result-box">
+      <div class="result-icon">✅</div>
+      <h1 id="result-title" class="hero-title">Done!</h1>
+      <div id="downloads" class="downloads"></div>
+      <a id="again-link" class="back-link" href="#">Process another file</a>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const tool = params.get("tool");
+    let files = [];
+    try {
+      files = JSON.parse(decodeURIComponent(params.get("files") || "[]"));
+    } catch (_) {
+      files = [];
+    }
+    if (!Array.isArray(files)) files = [];
+    const dl = document.getElementById("downloads");
+    files.forEach(f => {
+      const a = document.createElement("a");
+      a.className = "download-btn";
+      a.href = "/api/download/" + f.file_id;
+      a.textContent = "⬇ Download " + f.name;
+      dl.appendChild(a);
+    });
+    if (files.length > 1) {
+      document.getElementById("result-title").textContent = files.length + " files ready";
+    }
+    document.getElementById("again-link").href = "/tool.html?tool=" + tool;
+  </script>
+</body>
+</html>
